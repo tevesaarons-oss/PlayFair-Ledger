@@ -11,9 +11,9 @@
 <!--  Use the PUBLISHABLE / ANON key. NEVER the service_role key.  -->
 <!-- ============================================================= -->
 <script>
-  const SUPABASE_URL = "https://epthgovisxbgiklazjjy.supabase.co";      // e.g. https://abcd1234.supabase.co
-  const SUPABASE_ANON_KEY = "sb_publishable_F60kNL6FjaJ_oySBOeUaiQ_YkFh9AuE";    // the long "anon"/"publishable" key
-  const FLOAT_TARGET = 20000;                              // petty cash float you top back up to
+  const SUPABASE_URL = "https://epthgovisxbgiklazjjy.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_F60kNL6FjaJ_oySBOeUaiQ_YkFh9AuE";
+  const FLOAT_TARGET = 20000;   // petty cash float you top back up to
 </script>
 
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -38,7 +38,6 @@
   .num{font-family:'Space Grotesk',Inter,sans-serif;font-feature-settings:'tnum' 1}
   button{font-family:inherit;cursor:pointer}
   input,select,textarea{font-family:inherit;font-size:15px}
-  /* accent bar */
   .accent{height:4px;display:flex}
   .accent i{flex:1}.accent i:nth-child(1){background:var(--red)}
   .accent i:nth-child(2){background:var(--gold)}.accent i:nth-child(3){background:var(--teal)}
@@ -52,19 +51,20 @@
   .who{font-size:12.5px;color:var(--muted);text-align:right}
   .who b{color:var(--ink);font-weight:600}
   .who button{background:none;border:none;color:var(--teal);font-size:12.5px;font-weight:600;padding:2px 0;margin-top:2px}
-  /* balance cards */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow)}
   .card .lbl{font-size:11.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
   .dot{width:7px;height:7px;border-radius:50%}
   .card .val{font-family:'Space Grotesk';font-size:27px;font-weight:600;margin-top:8px;letter-spacing:-.5px;line-height:1}
+  .card .val.neg{color:var(--red)}
   .card .sub{font-size:12px;color:var(--muted);margin-top:7px}
   .card .sub.warn{color:var(--red);font-weight:600}
   .card .sub.ok{color:var(--green);font-weight:600}
   .countrow{display:flex;gap:6px;margin-top:10px;align-items:center}
   .countrow input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--cream)}
   .var{font-size:12px;font-weight:600;white-space:nowrap}
-  /* tabs + actions */
+  .refill{margin-top:10px;width:100%;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:9px;padding:9px;font-size:13px;font-weight:600}
+  .refill:hover{background:var(--teal-dk)}
   .bar{display:flex;align-items:center;gap:8px;margin:20px 0 12px;flex-wrap:wrap}
   .tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:var(--shadow)}
   .tabs button{border:none;background:none;padding:8px 15px;border-radius:7px;font-size:13.5px;font-weight:600;color:var(--muted)}
@@ -74,12 +74,10 @@
   .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
   .btn.primary:hover{background:var(--teal-dk)}
   .btn:disabled{opacity:.5;cursor:default}
-  /* filters */
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff}
-  /* list */
   .list{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-  .row{display:grid;grid-template-columns:78px 1fr 118px 110px 34px;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:78px 1fr 118px 118px 34px;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
   .row:first-child{border-top:none}
   .row .d{font-size:12px;color:var(--muted);font-weight:500}
   .row .desc b{font-size:14.5px;font-weight:600;display:block}
@@ -91,26 +89,38 @@
   .t-petty{background:#e9f4f2;color:var(--teal-dk)}
   .st{font-size:11px;font-weight:600;margin-top:4px}
   .st-open{color:var(--gold)} .st-closed{color:var(--green)}
+  .clip{border:none;background:none;color:var(--teal);font-size:12px;font-weight:600;padding:2px 0;margin-top:3px;display:inline-flex;align-items:center;gap:3px}
   .row .x{border:none;background:none;color:var(--muted);font-size:18px;line-height:1;border-radius:6px;width:28px;height:28px}
   .row .x:hover{background:#fdeceb;color:var(--red)}
   .empty{padding:44px 20px;text-align:center;color:var(--muted)}
   .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px;font-family:'Space Grotesk'}
   .foot{padding:12px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);background:#fdfbf7}
   .foot b{font-family:'Space Grotesk';color:var(--ink)}
-  /* modal */
   .scrim{position:fixed;inset:0;background:rgba(28,26,23,.34);display:grid;place-items:center;padding:16px;z-index:50}
   .modal{background:var(--card);border-radius:16px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+  .modal.wide{max-width:620px}
   .modal .mh{padding:18px 20px 4px;font-family:'Space Grotesk';font-size:17px;font-weight:600}
+  .modal .msub{padding:0 20px;font-size:12.5px;color:var(--muted);margin-top:2px}
   .modal .mb{padding:14px 20px 20px;display:grid;gap:12px}
   .fld label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
   .fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:var(--cream)}
-  .fld textarea{resize:vertical;min-height:52px}
+  .fld textarea{resize:vertical;min-height:52px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .seg{display:flex;gap:6px}
   .seg button{flex:1;border:1px solid var(--line);background:var(--cream);border-radius:9px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--muted)}
   .seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
-  .mfoot{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 20px}
-  /* login */
+  .mfoot{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 20px;align-items:center}
+  .mfoot .grow{flex:1;font-size:12.5px;color:var(--muted)}
+  .rcpt{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:10px;padding:10px;background:var(--cream)}
+  .rcpt img{width:44px;height:44px;object-fit:cover;border-radius:7px}
+  .rcpt .file{font-size:13px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rcpt label.pick{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer}
+  .bulkprev{border:1px solid var(--line);border-radius:10px;max-height:230px;overflow:auto;background:var(--cream)}
+  .brow{display:grid;grid-template-columns:26px 76px 92px 1fr;gap:8px;padding:7px 10px;border-top:1px solid var(--line);font-size:12.5px;align-items:center}
+  .brow:first-child{border-top:none}
+  .brow.bad{background:#fdeceb}
+  .brow .rn{color:var(--muted);font-size:11px}
+  .brow .er{color:var(--red);font-weight:600;font-size:11px}
   .login{min-height:100vh;display:grid;place-items:center;padding:20px}
   .lcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);width:100%;max-width:380px;overflow:hidden}
   .lcard .lb{padding:26px 26px 28px}
@@ -122,10 +132,10 @@
   .link{background:none;border:none;color:var(--teal);font-weight:600;font-size:13px;padding:0}
   @media(max-width:720px){
     .cards{grid-template-columns:1fr;gap:10px}
-    .row{grid-template-columns:60px 1fr auto;grid-template-areas:"d desc amt" "d meta amt"}
+    .row{grid-template-columns:60px 1fr auto;grid-template-areas:"d desc amt" "d meta amt";position:relative}
     .row .d{grid-area:d}.row .desc{grid-area:desc}.row .amt{grid-area:amt}
-    .row .meta{grid-area:meta}.row .x{position:absolute;right:8px}
-    .row{position:relative}
+    .row .meta{grid-area:meta}.row .x{position:absolute;right:8px;top:8px}
+    .brow{grid-template-columns:20px 66px 78px 1fr}
   }
 </style>
 </head>
@@ -153,7 +163,41 @@ const via = (v)=>PAID_VIA.find(p=>p.v===v)||PAID_VIA[0];
 const OPEN_STATUS = ["owed","requested","pending"];
 const isOpen = (s)=>OPEN_STATUS.includes(s);
 
-/* ---------------- App / auth shell ---------------- */
+/* image compression before upload */
+async function compressImage(file, maxW=1400, quality=0.7){
+  let bitmap;
+  try{ bitmap = await createImageBitmap(file); }
+  catch(_){ bitmap = await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);}); }
+  const bw=bitmap.width||maxW, bh=bitmap.height||maxW;
+  const scale=Math.min(1,maxW/bw);
+  const w=Math.round(bw*scale), h=Math.round(bh*scale);
+  const c=document.createElement("canvas"); c.width=w; c.height=h;
+  c.getContext("2d").drawImage(bitmap,0,0,w,h);
+  return await new Promise(res=>c.toBlob(res,"image/jpeg",quality));
+}
+const openReceipt = async (path)=>{
+  const {data,error}=await db.storage.from("receipts").createSignedUrl(path,120);
+  if(error){ alert("Couldn't open receipt: "+error.message); return; }
+  window.open(data.signedUrl,"_blank");
+};
+
+/* bulk paste parsing */
+function parseDate(s){ s=(s||"").trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const d=new Date(s); return isNaN(d)?null:d.toISOString().slice(0,10); }
+function parseAmt(s){ if(s==null) return null;
+  const n=Number(String(s).replace(/[₱,\s]/g,"")); return isNaN(n)?null:n; }
+function parseBulk(text){
+  return text.split("\n").map(l=>l.trim()).filter(Boolean).map((line,i)=>{
+    const parts=(line.includes("\t")?line.split("\t"):line.split(",")).map(s=>s.trim());
+    const date=parseDate(parts[0]); const amount=parseAmt(parts[1]);
+    const desc=parts[2]||""; const cat=parts[3]||"";
+    let error=null;
+    if(!date) error="date"; else if(amount===null) error="amount"; else if(!desc) error="description";
+    return {n:i+1, date, amount, desc, cat, error};
+  });
+}
+
 function App(){
   const [session,setSession]=useState(null);
   const [ready,setReady]=useState(false);
@@ -171,10 +215,9 @@ function App(){
 
 function SetupNeeded(){
   return (<div className="login"><div className="lcard"><div className="lb">
-    <div className="tent">PF</div>
-    <h2>Almost there</h2>
+    <div className="tent">PF</div><h2>Almost there</h2>
     <p>This file isn't connected to your database yet.</p>
-    <div className="banner">Open this file and set <b>SUPABASE_URL</b> and <b>SUPABASE_ANON_KEY</b> at the top (Supabase → Project Settings → API). Use the anon / publishable key, then re-host.</div>
+    <div className="banner">Set <b>SUPABASE_URL</b> and <b>SUPABASE_ANON_KEY</b> at the top of the file, then re-host.</div>
   </div></div></div>);
 }
 
@@ -182,15 +225,11 @@ function Login(){
   const [mode,setMode]=useState("in");
   const [email,setEmail]=useState(""); const [pw,setPw]=useState("");
   const [err,setErr]=useState(""); const [busy,setBusy]=useState(false);
-  const go=async()=>{
-    setErr(""); setBusy(true);
-    const fn = mode==="in" ? db.auth.signInWithPassword({email,password:pw})
-                           : db.auth.signUp({email,password:pw});
+  const go=async()=>{ setErr(""); setBusy(true);
+    const fn = mode==="in" ? db.auth.signInWithPassword({email,password:pw}) : db.auth.signUp({email,password:pw});
     const {error}=await fn;
-    if(error) setErr(error.message);
-    else if(mode==="up") setErr("Account created. Sign in now.");
-    setBusy(false);
-    if(mode==="up") setMode("in");
+    if(error) setErr(error.message); else if(mode==="up") setErr("Account created. Sign in now.");
+    setBusy(false); if(mode==="up") setMode("in");
   };
   return (<div className="login"><div className="lcard">
     <div className="accent"><i></i><i></i><i></i></div>
@@ -202,8 +241,7 @@ function Login(){
         <div className="fld"><label>Email</label>
           <input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="username"/></div>
         <div className="fld"><label>Password</label>
-          <input type="password" value={pw} onChange={e=>setPw(e.target.value)} autoComplete="current-password"
-            onKeyDown={e=>e.key==="Enter"&&go()}/></div>
+          <input type="password" value={pw} onChange={e=>setPw(e.target.value)} autoComplete="current-password" onKeyDown={e=>e.key==="Enter"&&go()}/></div>
         {err && <div className="err">{err}</div>}
         <button className="btn primary" style={{justifyContent:"center",padding:"11px"}} disabled={busy||!email||!pw} onClick={go}>
           {busy?"…":(mode==="in"?"Sign in":"Create account")}</button>
@@ -214,15 +252,16 @@ function Login(){
   </div></div>);
 }
 
-/* ---------------- Main ---------------- */
 function Main({user}){
   const [tab,setTab]=useState("ledger");
   const [purchases,setPurchases]=useState([]);
   const [moves,setMoves]=useState([]);
   const [loading,setLoading]=useState(true);
   const [err,setErr]=useState("");
-  const [editing,setEditing]=useState(null);   // purchase obj or {} for new
+  const [editing,setEditing]=useState(null);
   const [editingMove,setEditingMove]=useState(null);
+  const [settling,setSettling]=useState(null);
+  const [bulk,setBulk]=useState(false);
 
   const load=useCallback(async()=>{
     setLoading(true); setErr("");
@@ -231,12 +270,10 @@ function Main({user}){
       db.from("cash_movements").select("*").order("movement_date",{ascending:false}).order("created_at",{ascending:false}),
     ]);
     if(p.error||m.error) setErr((p.error||m.error).message);
-    setPurchases(p.data||[]); setMoves(m.data||[]);
-    setLoading(false);
+    setPurchases(p.data||[]); setMoves(m.data||[]); setLoading(false);
   },[]);
   useEffect(()=>{ load(); },[load]);
 
-  // balances
   const bal=useMemo(()=>{
     const sum=(arr)=>arr.reduce((a,b)=>a+Number(b.amount||0),0);
     const pettySpend=sum(purchases.filter(p=>p.paid_via==="petty_cash"));
@@ -252,32 +289,42 @@ function Main({user}){
   const save=async(rec)=>{
     const payload={...rec,entered_by:user.id};
     delete payload.__isNew;
-    const res = rec.id ? await db.from("purchases").update(payload).eq("id",rec.id)
-                       : await db.from("purchases").insert(payload);
+    const res = rec.id ? await db.from("purchases").update(payload).eq("id",rec.id) : await db.from("purchases").insert(payload);
     if(res.error){ alert(res.error.message); return; }
     setEditing(null); load();
   };
   const del=async(id)=>{ if(!confirm("Delete this entry?"))return;
     const {error}=await db.from("purchases").delete().eq("id",id);
     if(error) alert(error.message); else load(); };
+  const settle=async(fields)=>{
+    const {error}=await db.from("purchases").update(fields).eq("id",fields.id);
+    if(error) alert(error.message); else { setSettling(null); load(); } };
+  const revert=async(r)=>{ if(!confirm("Mark this as unpaid again?"))return;
+    const {error}=await db.from("purchases").update({status:r.paid_via==="cheque"?"pending":"owed",settled_date:null,settled_amount:null}).eq("id",r.id);
+    if(error) alert(error.message); else load(); };
   const saveMove=async(rec)=>{
     const payload={...rec,entered_by:user.id};
-    const res = rec.id ? await db.from("cash_movements").update(payload).eq("id",rec.id)
-                       : await db.from("cash_movements").insert(payload);
+    const res = rec.id ? await db.from("cash_movements").update(payload).eq("id",rec.id) : await db.from("cash_movements").insert(payload);
     if(res.error){ alert(res.error.message); return; }
     setEditingMove(null); load();
   };
   const delMove=async(id)=>{ if(!confirm("Delete this cash movement?"))return;
     const {error}=await db.from("cash_movements").delete().eq("id",id);
     if(error) alert(error.message); else load(); };
+  const refill=async()=>{
+    const amount = FLOAT_TARGET - bal.box;
+    if(amount<=0){ alert("Box is already at or above the float."); return; }
+    if(!confirm(`Log a ${peso(amount)} top-up to bring the box back to ${peso(FLOAT_TARGET)}?`)) return;
+    const {error}=await db.from("cash_movements").insert({movement_date:today(),type:"topup",amount,method:"refill",reference:"Refill to float",entered_by:user.id});
+    if(error) alert(error.message); else load();
+  };
 
   const exportXlsx=()=>{
     const wb=XLSX.utils.book_new();
-    const pRows=purchases.map(p=>({Date:p.purchase_date,Category:p.category,Description:p.description,
-      Qty:p.qty,Amount:p.amount,"Paid via":via(p.paid_via).label,"Paid to / by":p.paid_by,
-      Vendor:p.vendor,Status:p.status,Notes:p.notes}));
-    const mRows=moves.map(m=>({Date:m.movement_date,Type:m.type,Amount:m.amount,Method:m.method,
-      Reference:m.reference,Notes:m.notes}));
+    const pRows=purchases.map(p=>({Date:p.purchase_date,Category:p.category,Description:p.description,Qty:p.qty,
+      Amount:p.amount,"Paid via":via(p.paid_via).label,"Paid to / by":p.paid_by,Vendor:p.vendor,Status:p.status,
+      "Reimbursed amount":p.settled_amount,"Reimbursed date":p.settled_date,Notes:p.notes}));
+    const mRows=moves.map(m=>({Date:m.movement_date,Type:m.type,Amount:m.amount,Method:m.method,Reference:m.reference,Notes:m.notes}));
     XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(pRows),"Expenses");
     XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(mRows),"Cash Movements");
     XLSX.writeFile(wb,`PlayFair_PettyCash_${today()}.xlsx`);
@@ -291,7 +338,7 @@ function Main({user}){
         <button onClick={()=>db.auth.signOut()}>Sign out</button></div>
     </header>
 
-    <BalanceBar bal={bal} />
+    <BalanceBar bal={bal} onRefill={refill} />
 
     <div className="bar">
       <div className="tabs">
@@ -300,6 +347,7 @@ function Main({user}){
       </div>
       <div className="spacer"></div>
       <button className="btn" onClick={exportXlsx}>Export</button>
+      {tab==="ledger" && <button className="btn" onClick={()=>setBulk(true)}>Bulk add</button>}
       {tab==="ledger"
         ? <button className="btn primary" onClick={()=>setEditing({__isNew:true})}>+ Add purchase</button>
         : <button className="btn primary" onClick={()=>setEditingMove({__isNew:true})}>+ Add movement</button>}
@@ -308,30 +356,34 @@ function Main({user}){
     {err && <div className="err" style={{marginBottom:12}}>Couldn't load data: {err}</div>}
     {loading ? <div className="empty">Loading…</div>
       : tab==="ledger"
-        ? <Ledger rows={purchases} onEdit={setEditing} onDel={del} onStatus={save}/>
+        ? <Ledger rows={purchases} onEdit={setEditing} onDel={del} onSettle={setSettling} onRevert={revert} onReceipt={openReceipt}/>
         : <Moves rows={moves} onEdit={setEditingMove} onDel={delMove}/>}
 
     {editing && <PurchaseForm rec={editing} onSave={save} onClose={()=>setEditing(null)}/>}
     {editingMove && <MoveForm rec={editingMove} onSave={saveMove} onClose={()=>setEditingMove(null)}/>}
+    {settling && <SettleModal rec={settling} onSave={settle} onClose={()=>setSettling(null)}/>}
+    {bulk && <BulkModal userId={user.id} onDone={()=>{setBulk(false);load();}} onClose={()=>setBulk(false)}/>}
   </div>);
 }
 
-function BalanceBar({bal}){
+function BalanceBar({bal,onRefill}){
   const [count,setCount]=useState("");
   const variance = count==="" ? null : Number(count)-bal.box;
   const low = bal.box < FLOAT_TARGET;
+  const neg = bal.box < 0;
   return (<div className="cards">
     <div className="card">
-      <div className="lbl"><span className="dot" style={{background:low?"var(--gold)":"var(--green)"}}></span>Box should-be</div>
-      <div className="val num">{peso(bal.box)}</div>
-      {low
-        ? <div className="sub warn">Top up {peso(FLOAT_TARGET-bal.box)} to reach {peso(FLOAT_TARGET)} float</div>
+      <div className="lbl"><span className="dot" style={{background:neg?"var(--red)":low?"var(--gold)":"var(--green)"}}></span>Box should-be</div>
+      <div className={"val num"+(neg?" neg":"")}>{peso(bal.box)}</div>
+      {neg ? <div className="sub warn">Box is overdrawn by {peso(-bal.box)}</div>
+        : low ? <div className="sub warn">Top up {peso(FLOAT_TARGET-bal.box)} to reach {peso(FLOAT_TARGET)} float</div>
         : <div className="sub ok">At float</div>}
       <div className="countrow">
         <input className="num" inputMode="decimal" placeholder="Count cash…" value={count} onChange={e=>setCount(e.target.value)}/>
         {variance!==null && <span className="var num" style={{color:variance===0?"var(--green)":"var(--red)"}}>
-          {variance===0?"✓ match":(variance>0?"+":"")+peso(variance).replace("₱","₱")}</span>}
+          {variance===0?"✓ match":(variance>0?"+":"")+peso(variance)}</span>}
       </div>
+      {low && <button className="refill" onClick={onRefill}>Refill to {peso(FLOAT_TARGET)}</button>}
     </div>
     <div className="card">
       <div className="lbl"><span className="dot" style={{background:"var(--red)"}}></span>Owed to staff</div>
@@ -346,20 +398,14 @@ function BalanceBar({bal}){
   </div>);
 }
 
-/* ---------------- Ledger list ---------------- */
-function Ledger({rows,onEdit,onDel,onStatus}){
+function Ledger({rows,onEdit,onDel,onSettle,onRevert,onReceipt}){
   const [fVia,setFVia]=useState(""); const [fStatus,setFStatus]=useState(""); const [q,setQ]=useState("");
   const filtered=rows.filter(r=>
     (!fVia||r.paid_via===fVia) &&
     (!fStatus||(fStatus==="open"?isOpen(r.status):!isOpen(r.status))) &&
     (!q||(`${r.description} ${r.category} ${r.vendor} ${r.paid_by}`).toLowerCase().includes(q.toLowerCase())));
   const total=filtered.reduce((a,b)=>a+Number(b.amount||0),0);
-  const toggle=(r)=>{ // quick settle/unsettle
-    const closed=!isOpen(r.status);
-    const next = r.paid_via==="cheque" ? (closed?"pending":"paid")
-               : (closed?"owed":"settled");
-    onStatus({...r,status:next});
-  };
+  const statusClick=(r)=>{ if(r.paid_via==="petty_cash") return; isOpen(r.status)?onSettle(r):onRevert(r); };
   return (<div>
     <div className="filters">
       <input placeholder="Search…" value={q} onChange={e=>setQ(e.target.value)}/>
@@ -368,8 +414,7 @@ function Ledger({rows,onEdit,onDel,onStatus}){
         {PAID_VIA.map(p=><option key={p.v} value={p.v}>{p.label}</option>)}
       </select>
       <select value={fStatus} onChange={e=>setFStatus(e.target.value)}>
-        <option value="">All statuses</option>
-        <option value="open">Open</option><option value="closed">Settled / paid</option>
+        <option value="">All statuses</option><option value="open">Open</option><option value="closed">Settled / paid</option>
       </select>
     </div>
     {filtered.length===0
@@ -381,12 +426,16 @@ function Ledger({rows,onEdit,onDel,onStatus}){
               <div className="desc">
                 <b>{r.description||"—"}</b>
                 <small>{[r.category,r.vendor,r.paid_by].filter(Boolean).join(" · ")||"—"}</small>
+                {r.receipt_url && <div><button className="clip" onClick={()=>onReceipt(r.receipt_url)}>◱ receipt</button></div>}
               </div>
               <div className="meta">
                 <span className={"tag "+v.tag}>{v.label}</span>
-                <div className={"st "+(open?"st-open":"st-closed")} onClick={()=>toggle(r)}
-                  style={{cursor:"pointer"}} title="Click to toggle">
-                  {open?"● "+r.status:"✓ "+r.status}</div>
+                {r.paid_via==="petty_cash"
+                  ? <div className="st st-closed">✓ from box</div>
+                  : open
+                    ? <div className="st st-open" onClick={()=>statusClick(r)} style={{cursor:"pointer"}} title="Mark reimbursed">● {r.status}</div>
+                    : <div className="st st-closed" onClick={()=>statusClick(r)} style={{cursor:"pointer"}} title="Undo">
+                        ✓ {peso(r.settled_amount!=null?r.settled_amount:r.amount)}{r.settled_date?" · "+fmtDate(r.settled_date):""}</div>}
               </div>
               <div className="amt num" onClick={()=>onEdit(r)} style={{cursor:"pointer"}}>{peso(r.amount)}</div>
               <button className="x" onClick={()=>onDel(r.id)}>×</button>
@@ -397,10 +446,7 @@ function Ledger({rows,onEdit,onDel,onStatus}){
   </div>);
 }
 
-/* ---------------- Cash movements list ---------------- */
-const MTYPE={topup:{l:"Top-up",c:"var(--teal-dk)",bg:"#e9f4f2",sign:"+"},
-  banking:{l:"Banking",c:"#b9791d",bg:"#fef3e0",sign:"−"},
-  payout:{l:"Payout",c:"var(--red)",bg:"#fdeceb",sign:"−"}};
+const MTYPE={topup:{l:"Top-up",c:"var(--teal-dk)",sign:"+"},banking:{l:"Banking",c:"#b9791d",sign:"−"},payout:{l:"Payout",c:"var(--red)",sign:"−"}};
 function Moves({rows,onEdit,onDel}){
   return (rows.length===0
     ? <div className="list"><div className="empty"><b>No cash movements</b>Record your opening float as a top-up to start box tracking.</div></div>
@@ -409,14 +455,13 @@ function Moves({rows,onEdit,onDel}){
           return (<div className="row" key={m.id} style={{gridTemplateColumns:"78px 1fr 118px 34px"}}>
             <div className="d num">{fmtDate(m.movement_date)}</div>
             <div className="desc"><b>{t.l}</b><small>{[m.method,m.reference,m.notes].filter(Boolean).join(" · ")||"—"}</small></div>
-            <div className="amt num" onClick={()=>onEdit(m)} style={{cursor:"pointer",color:t.c}}>{t.sign}{peso(m.amount).replace("₱","₱")}</div>
+            <div className="amt num" onClick={()=>onEdit(m)} style={{cursor:"pointer",color:t.c}}>{t.sign}{peso(m.amount)}</div>
             <button className="x" onClick={()=>onDel(m.id)}>×</button>
           </div>);
         })}
       </div>);
 }
 
-/* ---------------- Purchase form ---------------- */
 function PurchaseForm({rec,onSave,onClose}){
   const isNew=!rec.id;
   const [f,setF]=useState({
@@ -424,11 +469,32 @@ function PurchaseForm({rec,onSave,onClose}){
     qty:rec.qty??"", amount:rec.amount??"", paid_via:rec.paid_via||"petty_cash",
     paid_by:rec.paid_by||"", vendor:rec.vendor||"", status:rec.status||"settled", notes:rec.notes||"",
   });
+  const [file,setFile]=useState(null);
+  const [preview,setPreview]=useState(null);
+  const [busy,setBusy]=useState(false);
   const set=(k,v)=>setF(p=>({...p,[k]:v}));
   const pickVia=(v)=>setF(p=>({...p,paid_via:v,status:via(v).defStatus}));
-  const submit=()=>{
+  const onFile=(e)=>{ const file=e.target.files[0]; if(!file) return;
+    setFile(file); setPreview(URL.createObjectURL(file)); };
+  const submit=async()=>{
     if(!f.description||f.amount===""){ alert("Description and amount are required."); return; }
-    onSave({...(rec.id?{id:rec.id}:{}), ...f, qty:f.qty===""?null:Number(f.qty), amount:Number(f.amount)});
+    setBusy(true);
+    let receiptPath = rec.receipt_url || null;
+    if(file){
+      try{
+        const blob=await compressImage(file);
+        const path=`${crypto.randomUUID()}.jpg`;
+        const {error}=await db.storage.from("receipts").upload(path,blob,{contentType:"image/jpeg",upsert:false});
+        if(error) throw error;
+        receiptPath=path;
+      }catch(e){
+        setBusy(false);
+        alert("Receipt didn't upload — is the 'receipts' storage bucket set up?\n\n"+e.message+"\n\nEntry NOT saved. Remove the photo to save without it, or set up the bucket first.");
+        return;
+      }
+    }
+    onSave({...(rec.id?{id:rec.id}:{}), ...f, qty:f.qty===""?null:Number(f.qty), amount:Number(f.amount), receipt_url:receiptPath});
+    setBusy(false);
   };
   return (<div className="scrim" onClick={onClose}>
     <div className="modal" onClick={e=>e.stopPropagation()}>
@@ -465,18 +531,99 @@ function PurchaseForm({rec,onSave,onClose}){
             {f.paid_via==="cheque" && <><option value="pending">Pending</option><option value="paid">Paid</option></>}
             {f.paid_via==="petty_cash" && <option value="settled">Settled (paid from box)</option>}
           </select></div>
+        <div className="fld"><label>Receipt photo</label>
+          <div className="rcpt">
+            {preview ? <img src={preview}/> : (rec.receipt_url ? <img src="" style={{display:"none"}}/> : null)}
+            <div className="file">{file ? file.name : (rec.receipt_url ? "Receipt attached" : "No photo yet")}</div>
+            {rec.receipt_url && !file && <button className="link" onClick={()=>openReceipt(rec.receipt_url)}>View</button>}
+            <label className="pick">{file||rec.receipt_url?"Replace":"Add photo"}
+              <input type="file" accept="image/*" style={{display:"none"}} onChange={onFile}/></label>
+          </div></div>
         <div className="fld"><label>Notes</label>
           <textarea value={f.notes} onChange={e=>set("notes",e.target.value)}/></div>
       </div>
       <div className="mfoot">
-        <button className="btn" onClick={onClose}>Cancel</button>
-        <button className="btn primary" onClick={submit}>{isNew?"Add entry":"Save"}</button>
+        <span className="grow">{busy?"Uploading…":""}</span>
+        <button className="btn" onClick={onClose} disabled={busy}>Cancel</button>
+        <button className="btn primary" onClick={submit} disabled={busy}>{isNew?"Add entry":"Save"}</button>
       </div>
     </div>
   </div>);
 }
 
-/* ---------------- Movement form ---------------- */
+function SettleModal({rec,onSave,onClose}){
+  const isCheque = rec.paid_via==="cheque";
+  const [date,setDate]=useState(today());
+  const [amt,setAmt]=useState(rec.amount??"");
+  const submit=()=>onSave({id:rec.id, status:isCheque?"paid":"settled", settled_date:date, settled_amount:amt===""?null:Number(amt)});
+  return (<div className="scrim" onClick={onClose}>
+    <div className="modal" onClick={e=>e.stopPropagation()} style={{maxWidth:380}}>
+      <div className="mh">{isCheque?"Mark cheque paid":"Mark reimbursed"}</div>
+      <div className="msub">{rec.description} — owed {peso(rec.amount)}{rec.paid_by?" · "+rec.paid_by:""}</div>
+      <div className="mb">
+        <div className="two">
+          <div className="fld"><label>{isCheque?"Date paid":"Date reimbursed"}</label>
+            <input type="date" value={date} onChange={e=>setDate(e.target.value)}/></div>
+          <div className="fld"><label>Amount paid ₱</label>
+            <input className="num" inputMode="decimal" value={amt} onChange={e=>setAmt(e.target.value)}/></div>
+        </div>
+        <div className="banner" style={{margin:0}}>Defaults to the full amount. Change it if a different amount was actually paid.</div>
+      </div>
+      <div className="mfoot">
+        <button className="btn" onClick={onClose}>Cancel</button>
+        <button className="btn primary" onClick={submit}>Confirm</button>
+      </div>
+    </div>
+  </div>);
+}
+
+function BulkModal({userId,onDone,onClose}){
+  const [vsel,setVsel]=useState("petty_cash");
+  const [text,setText]=useState("");
+  const [busy,setBusy]=useState(false);
+  const rows=useMemo(()=>parseBulk(text),[text]);
+  const valid=rows.filter(r=>!r.error);
+  const bad=rows.length-valid.length;
+  const insert=async()=>{
+    if(valid.length===0) return;
+    setBusy(true);
+    const st = vsel==="cheque"?"pending":vsel==="personal"?"owed":"settled";
+    const payload=valid.map(r=>({purchase_date:r.date,amount:r.amount,description:r.desc,category:r.cat||null,paid_via:vsel,status:st,entered_by:userId}));
+    const {error}=await db.from("purchases").insert(payload);
+    setBusy(false);
+    if(error) alert(error.message); else onDone();
+  };
+  return (<div className="scrim" onClick={onClose}>
+    <div className="modal wide" onClick={e=>e.stopPropagation()}>
+      <div className="mh">Bulk add from notebook</div>
+      <div className="msub">One purchase per line: <b>date, amount, description, category</b> — e.g. <code>2026-06-14, 4500, Bobo balloons, Supplies</code>. Category is optional.</div>
+      <div className="mb">
+        <div className="fld"><label>Paid via (applies to all rows)</label>
+          <div className="seg">{PAID_VIA.map(p=>
+            <button key={p.v} className={vsel===p.v?"on":""} onClick={()=>setVsel(p.v)}>{p.label}</button>)}</div>
+        </div>
+        <div className="fld"><label>Paste rows</label>
+          <textarea rows={7} value={text} onChange={e=>setText(e.target.value)}
+            placeholder={"2026-06-14, 4500, Bobo balloons, Supplies\n2026-06-15, 240, Tissue, Cleaning\n2026-06-16, 2300, Helium tank, Supplies"}/></div>
+        {rows.length>0 && <div className="bulkprev">
+          {rows.map(r=>(<div className={"brow"+(r.error?" bad":"")} key={r.n}>
+            <div className="rn">{r.n}</div>
+            <div className="num">{r.error==="date"?<span className="er">bad date</span>:fmtDate(r.date)}</div>
+            <div className="num">{r.error==="amount"?<span className="er">bad amt</span>:peso(r.amount)}</div>
+            <div>{r.error==="description"?<span className="er">missing description</span>:r.desc+(r.cat?" · "+r.cat:"")}</div>
+          </div>))}
+        </div>}
+      </div>
+      <div className="mfoot">
+        <span className="grow">{rows.length>0 && `${valid.length} ready${bad?`, ${bad} to fix`:""}`}</span>
+        <button className="btn" onClick={onClose} disabled={busy}>Cancel</button>
+        <button className="btn primary" onClick={insert} disabled={busy||valid.length===0||bad>0}>
+          {busy?"Adding…":`Add ${valid.length} ${valid.length===1?"entry":"entries"}`}</button>
+      </div>
+    </div>
+  </div>);
+}
+
 function MoveForm({rec,onSave,onClose}){
   const isNew=!rec.id;
   const [f,setF]=useState({movement_date:rec.movement_date||today(),type:rec.type||"topup",
